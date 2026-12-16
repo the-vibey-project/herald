@@ -112,6 +112,8 @@ def test_instagram_renders_hosts_creates_polls_and_publishes() -> None:
     assert create[2]["data"]["image_url"] == f"https://img.example/cards/{p.post_id()}.jpg"
     assert create[2]["data"]["caption"] == p.text
     assert poll1[0] == "GET" and poll1[1].endswith("/c1")
+    # A system-user token only works on the Facebook host, not graph.instagram.com.
+    assert create[1] == "https://graph.facebook.com/v24.0/9/media"
     assert publish[1].endswith("/9/media_publish") and publish[2]["data"]["creation_id"] == "c1"
     assert sleeps.waited == [POLL_SECONDS]
 

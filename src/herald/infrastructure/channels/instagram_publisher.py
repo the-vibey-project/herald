@@ -1,4 +1,4 @@
-"""Instagram, through the Instagram API with Instagram Login (a Professional account)."""
+"""Instagram, through the Graph API (graph.facebook.com) with a business system-user token."""
 
 import contextlib
 from collections.abc import Callable
@@ -26,7 +26,7 @@ class InstagramPublisher(ChannelPublisherInterface):
         cards: CardRendererInterface,
         host: MediaHostInterface,
         sleep: Callable[[float], None],
-        base_url: str = "https://graph.instagram.com/v24.0",
+        base_url: str = "https://graph.facebook.com/v24.0",
         footer: str = FOOTER,
     ) -> None:
         """Take the token, the account id and the collaborators that make and host the picture."""

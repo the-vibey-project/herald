@@ -108,10 +108,15 @@ be app roles, so no App Review is needed while you are the only user.
 - **Facebook Page:** the API cannot post to a personal profile, so you need a Page. Get a
   Page access token with `pages_manage_posts` (a Page token derived from a long-lived user
   token does not expire). `HERALD_FACEBOOK_PAGE_ID` is the Page's numeric id.
-- **Instagram:** the account must be Professional (Business or Creator). Use the Instagram
-  API with Instagram Login, scope `instagram_business_content_publish`, and store its token
-  and the Instagram user id. Instagram posts are pictures; captions are not clickable, so
-  the channel allows no links.
+- **Instagram:** the account must be Professional (Business or Creator). Newer Meta apps only
+  have Unified Login, and an app owned by your own business will not let you be its tester, so
+  skip the dashboard's Generate token button. In Business Settings, give a system user full
+  control of the Instagram account and the app, generate its token (expiry Never, permissions
+  `instagram_basic` and `instagram_content_publish`), then
+  `GET https://graph.facebook.com/v24.0/me/assigned_instagram_accounts?fields=id,username`
+  returns the Instagram user id. Store both as `INSTAGRAM_TOKEN` and `INSTAGRAM_USER_ID`. The
+  adapter calls `graph.facebook.com`. Instagram posts are pictures; captions are not clickable,
+  so the channel allows no links.
 
 The Graph API version in the adapters is `v24.0` (Threads uses `v1.0`). Meta retires old
 versions after about two years, so bump `base_url` in the adapters when that approaches.
