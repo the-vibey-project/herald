@@ -1,0 +1,10 @@
+# Where herald reads source text from (ADR 0005). Paths may start with ~ or be relative to where you
+# run herald. Environment overrides: HERALD_BOOKS_ROOT, HERALD_PROJECT_ROOT, HERALD_COURSES_ROOT.
+# Folders named here (matched case-insensitively against every part of a root's path) are refused,
+# on top of the built-in "personal".
+private_folders = []
+
+[roots]
+books = "./sources/books" # <book-slug>/ folders of markdown, or <book-slug>.epub
+project = "./sources/project" # README.md and CONTRIBUTING.md of the open-source project
+courses = "./sources/courses" # <course-slug>/manuscript/*.md, one lesson per file

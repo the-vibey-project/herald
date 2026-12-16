@@ -1,0 +1,57 @@
+# Channels where bots are not welcome or have no API. herald never automates these (ADR 0006);
+# it lists them in every digest. Add, remove or reword freely.
+
+[[task]]
+title = "Amazon Author Central"
+url = "https://authorcentral.amazon.com"
+how = "Make sure all your books sit on one author page, with a bio and photo. Follow the author page's updates."
+
+[[task]]
+title = "Goodreads author profile"
+url = "https://www.goodreads.com/author/program"
+how = "Claim the author profile, add your books and series, answer reader questions."
+
+[[task]]
+title = "KDP Countdown Deals and free days"
+url = "https://kdp.amazon.com/en_US/bookshelf"
+how = "Select enrolls ebooks in Countdown Deals and free days. Schedule one, then record the dates in config so herald can announce it."
+
+[[task]]
+title = "goodfirstissue.dev and up-for-grabs.net"
+url = "https://goodfirstissue.dev"
+how = "Submit your project so newcomers find its good first issues."
+
+[[task]]
+title = "Awesome lists"
+url = "https://github.com/topics/awesome"
+how = "Open a pull request adding your project to a relevant awesome list (AI agents, coding agents, orchestration)."
+
+[[task]]
+title = "Show HN"
+url = "https://news.ycombinator.com/submit"
+how = "Post a Show HN for your project on a weekday morning, with a short honest description, and stay to answer comments."
+
+[[task]]
+title = "Reddit"
+url = "https://www.reddit.com/r/selfpublish/"
+how = "Read each subreddit's self-promotion rules first. Share as a participant, never as an ad, and never from a script."
+
+[[task]]
+title = "Product Hunt"
+url = "https://www.producthunt.com/posts/new"
+how = "Launch your course or project once, with a few supporters ready on the day."
+
+[[task]]
+title = "Post the TikTok audiograms"
+url = "https://www.tiktok.com/upload"
+how = "Each draft in the digest ends with a Video link. Download it on your phone, upload it to TikTok and paste the caption. TikTok rotates API tokens, so herald does not post for you."
+
+[[task]]
+title = "Paste the X drafts"
+url = "https://x.com/compose/post"
+how = "X charges per post through its API, so herald only drafts. Each draft in the digest ends with a Tap to post link that opens X with the text filled in. Tap it, then press Post, or skip it."
+
+[[task]]
+title = "Paste the Hashnode articles"
+url = "https://hashnode.com/draft"
+how = "Hashnode's API now needs a paid Pro plan, so herald only drafts. Each draft in the digest is a whole article: paste the title and body into the editor, set the canonical link to the one on its last line, then publish, or skip it."

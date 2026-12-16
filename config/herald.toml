@@ -1,0 +1,33 @@
+# herald catalog: everything herald markets. Add a book, course or project here and herald picks it up.
+# The book and course below are EXAMPLES: replace them with yours (or delete them). The project is
+# vibey, the open-source project herald belongs to: replace it too if you are marketing your own.
+
+# example: replace
+[[book]]
+slug = "example-book"
+title = "An Example Book"
+subtitle = "A Placeholder to Copy"
+audience = ["example", "placeholder"]
+manuscript = "example-book" # folder under roots.books holding its markdown; or put example-book.epub there
+course = "example-course" # optional: the course that goes with it
+[book.edition]
+kindle = { asin = "B00EXAMPLE", price = 9.99 } # a Kindle edition is required; every post links to it
+paperback = { asin = "B00EXAMPL2", price = 17.99 }
+
+# example: replace
+[[course]]
+slug = "example-course"
+title = "An Example Course"
+url = "https://example.com/courses/example-course"
+free_chapter_url = "https://example.com/courses/example-course/lesson-one"
+tagline = "A short line saying what a student can do afterwards."
+
+[[project]]
+slug = "vibey"
+name = "vibey"
+repo_url = "https://github.com/the-vibey-project/vibey"
+chat_url = "https://discord.gg/ZTX5SqY5D" # the vibey project's Discord server
+docs_url = "https://the-vibey-project.github.io/vibey/main/"
+pitch = "A free, open-source orchestrator for AI coding agents: an append-only ledger, no lost jobs, local-first engines."
+weight = 4 # how many books' worth of airtime it gets in the rotation
+not_on = ["discord"] # an invite to Discord is pointless inside Discord

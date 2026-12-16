@@ -1,0 +1,110 @@
+# One table per channel. `platform_daily_limit` is the platform's own published ceiling;
+# `daily_cap` is how hard herald pushes that audience, and it can never exceed the limit.
+# `cost_per_post_micros` is millionths of a US dollar: anything above 0 forces draft_only (ADR 0001).
+# mode: "auto" posts unattended, "draft_only" writes the post to the daily digest, "disabled" is off.
+#
+# Every channel starts disabled: set its secrets (docs/runbooks/accounts.md), run `herald doctor`,
+# then switch it to "auto". Caps start low (microblogs 2, professional feeds 1, articles 1);
+# raise a channel to push it harder. The reasoning for each audience is in the comment above it.
+
+# A bigger audience tolerates more posts a day than a personal profile does.
+[linkedin]
+mode = "disabled"   # set its secrets, then switch to "auto"
+daily_cap = 1
+platform_daily_limit = 100
+max_links = 1
+max_chars = 3000
+cost_per_post_micros = 0
+
+[threads]
+mode = "disabled"   # set its secrets, then switch to "auto"
+daily_cap = 2
+platform_daily_limit = 250
+max_links = 5            # Threads rejects posts with more than 5 links.
+max_chars = 500
+cost_per_post_micros = 0
+
+[facebook_page]
+mode = "disabled"   # set its secrets, then switch to "auto"
+daily_cap = 1
+platform_daily_limit = 25
+max_links = 1
+max_chars = 2000
+cost_per_post_micros = 0
+
+[instagram]
+mode = "disabled"   # set its secrets, then switch to "auto"
+daily_cap = 1
+platform_daily_limit = 100
+max_links = 0            # Captions do not make links clickable.
+max_chars = 2200
+cost_per_post_micros = 0
+
+[tiktok]
+mode = "draft_only"      # Unaudited TikTok apps can only post privately until TikTok audits the app.
+daily_cap = 1          
+platform_daily_limit = 5
+max_links = 0
+max_chars = 2200
+cost_per_post_micros = 0
+requires_media = true    # each post is a rendered audiogram; the digest links the video
+
+[x]
+mode = "disabled"   # set its secrets, then switch to "auto"
+daily_cap = 1
+platform_daily_limit = 100
+max_links = 1
+max_chars = 280
+cost_per_post_micros = 200000   # $0.20 for a post with a link (X pay-per-use, 2026).
+
+[discord]
+mode = "disabled"   # set its secrets, then switch to "auto"
+daily_cap = 2
+platform_daily_limit = 50
+max_links = 3
+max_chars = 600
+cost_per_post_micros = 0
+
+[newsletter]
+mode = "disabled"   # set its secrets, then switch to "auto"
+letter = true   # one short letter, not a blurb
+min_gap_days = 7   # at most one letter a week
+daily_cap = 1
+platform_daily_limit = 300
+max_links = 5
+max_chars = 5000
+cost_per_post_micros = 0
+
+[bluesky]
+mode = "disabled"   # set its secrets, then switch to "auto"
+daily_cap = 2
+platform_daily_limit = 1600
+max_links = 3
+max_chars = 300
+cost_per_post_micros = 0
+
+[mastodon]
+mode = "disabled"   # set its secrets, then switch to "auto"
+daily_cap = 2
+platform_daily_limit = 300
+max_links = 3
+max_chars = 500
+cost_per_post_micros = 0
+
+[devto]
+mode = "disabled"   # set its secrets, then switch to "auto"
+daily_cap = 1
+platform_daily_limit = 10
+max_links = 10
+max_chars = 100000
+cost_per_post_micros = 0
+long_form = true   # articles with a title and sections, never a blurb (ADR 0013)
+
+[hashnode]
+mode = "draft_only"   # since 2026-05-13 Hashnode's API needs a paid Pro plan (ADR 0014)
+daily_cap = 1
+platform_daily_limit = 10
+max_links = 10
+max_chars = 100000
+cost_per_post_micros = 0
+long_form = true   # articles with a title and sections, never a blurb (ADR 0013)

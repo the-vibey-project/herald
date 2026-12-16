@@ -1,0 +1,42 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff check
+        entry: uv run ruff check .
+        language: system
+        pass_filenames: false
+      - id: ruff-format
+        name: ruff format --check
+        entry: uv run ruff format --check .
+        language: system
+        pass_filenames: false
+      - id: agent-files
+        name: agent instruction files are generated
+        entry: uv run python scripts/agent_instructions.py check
+        language: system
+        pass_filenames: false
+      - id: mypy
+        name: mypy --strict
+        entry: uv run mypy --strict src/herald
+        language: system
+        pass_filenames: false
+        stages: [pre-push]
+      - id: lint-imports
+        name: import-linter
+        entry: uv run lint-imports
+        language: system
+        pass_filenames: false
+        stages: [pre-push]
+      - id: bandit
+        name: bandit
+        entry: uv run bandit -q -r src
+        language: system
+        pass_filenames: false
+        stages: [pre-push]
+      - id: pytest
+        name: pytest, 100% branch coverage
+        entry: uv run pytest -q --cov=herald --cov-branch --cov-fail-under=100
+        language: system
+        pass_filenames: false
+        stages: [pre-push]

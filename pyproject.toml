@@ -1,0 +1,109 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "herald"
+dynamic = ["version"]
+description = "A free, relentless, rule-abiding marketing bot for books, courses and open-source projects, drafted with the Claude Code CLI."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Adam Matthew Steinberger and the vibey project contributors" }]
+keywords = ["marketing", "automation", "publishing", "open-source"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Typing :: Typed",
+]
+# The vibey family is used before any third-party equivalent (vibey ADR-0017).
+dependencies = [
+  "vibey-engine>=0.4,<0.5",
+  "pydantic>=2.10,<3",
+  "Pillow>=11,<14",  # quote cards; vibey has no image library to dogfood instead
+]
+
+[project.optional-dependencies]
+dev = [
+  "mypy>=1.14,<3",
+  "ruff>=0.9,<1",
+  "import-linter>=2.1,<3",
+  "bandit>=1.8,<2",
+  "pip-audit>=2.7,<3",
+  "pytest>=9,<10",
+  "pytest-cov>=6,<8",
+  "hypothesis>=6.120,<7",
+]
+
+[project.urls]
+Homepage = "https://github.com/the-vibey-project/herald"
+Issues = "https://github.com/the-vibey-project/herald/issues"
+
+[project.scripts]
+herald = "herald.cli.main:main"
+
+[tool.hatch.version]
+path = "src/herald/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/herald"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+
+[tool.coverage.run]
+branch = true
+source = ["herald"]
+
+[tool.coverage.report]
+fail_under = 100
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+# Every public module, class, function and method is documented.
+extend-select = ["D100", "D101", "D102", "D103", "D104", "D105", "D106", "D107", "B", "S", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D", "S101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+
+[tool.uv]
+package = true
+
+# Layers point inward: cli and infrastructure may use application; application may use
+# domain; domain uses nothing of ours (ADR 0002).
+[tool.importlinter]
+root_package = "herald"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Layers point inward"
+type = "layers"
+containers = ["herald"]
+layers = ["cli", "infrastructure", "application", "domain"]
+
+[[tool.importlinter.contracts]]
+name = "Domain is pure"
+type = "forbidden"
+source_modules = ["herald.domain"]
+forbidden_modules = [
+  "herald.application", "herald.infrastructure", "herald.cli", "vibey_bootstrap",
+  "httpx", "requests", "urllib3", "socket", "subprocess", "random", "time", "datetime",
+]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Application never touches adapters or the CLI"
+type = "forbidden"
+source_modules = ["herald.application"]
+forbidden_modules = ["herald.infrastructure", "herald.cli"]

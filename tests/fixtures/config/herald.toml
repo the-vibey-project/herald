@@ -1,0 +1,94 @@
+# Test fixture catalog: synthetic titles only.
+
+[[book]]
+slug = "the-long-shore"
+title = "The Long Shore"
+subtitle = "Subtitle 1"
+audience = ["fiction","sea"]
+manuscript = "the-long-shore"
+[book.edition]
+kindle = { asin = "B0TEST0001", price = 9.99 }
+paperback = { asin = "B0TEST0101", price = 17.99 }
+hardcover = { asin = "B0TEST0201", price = 23.99 }
+
+[[book]]
+slug = "field-notes"
+title = "Field Notes"
+subtitle = "Subtitle 2"
+audience = ["nature","family"]
+manuscript = "field-notes"
+[book.edition]
+kindle = { asin = "B0TEST0002", price = 11.99 }
+paperback = { asin = "B0TEST0102", price = 17.99 }
+hardcover = { asin = "B0TEST0202", price = 23.99 }
+
+[[book]]
+slug = "tide-book-one"
+title = "Rising Tide"
+subtitle = "Subtitle 3"
+audience = ["fiction","trilogy"]
+series = { name = "The Tide Trilogy", index = 1 }
+manuscript = "tide-book-one"
+[book.edition]
+kindle = { asin = "B0TEST0003", price = 4.99 }
+paperback = { asin = "B0TEST0103", price = 17.99 }
+hardcover = { asin = "B0TEST0203", price = 23.99 }
+
+[[book]]
+slug = "tide-book-two"
+title = "Deep Tide"
+subtitle = "Subtitle 4"
+audience = ["fiction","trilogy"]
+series = { name = "The Tide Trilogy", index = 2 }
+manuscript = "tide-book-two"
+[book.edition]
+kindle = { asin = "B0TEST0004", price = 5.99 }
+paperback = { asin = "B0TEST0104", price = 17.99 }
+hardcover = { asin = "B0TEST0204", price = 23.99 }
+
+[[book]]
+slug = "craft-of-making"
+title = "The Craft of Making"
+subtitle = "Subtitle 5"
+audience = ["craft","learning"]
+course = "craft-of-making"
+manuscript = "craft-of-making"
+[book.edition]
+kindle = { asin = "B0TEST0005", price = 9.99 }
+paperback = { asin = "B0TEST0105", price = 17.99 }
+hardcover = { asin = "B0TEST0205", price = 23.99 }
+
+[[book]]
+slug = "quiet-habits"
+title = "Quiet Habits"
+subtitle = "Subtitle 6"
+audience = ["habits","wellbeing"]
+manuscript = "quiet-habits"
+[book.edition]
+kindle = { asin = "B0TEST0006", price = 9.99 }
+paperback = { asin = "B0TEST0106", price = 17.99 }
+hardcover = { asin = "B0TEST0206", price = 23.99 }
+
+[[course]]
+slug = "craft-of-making"
+title = "The Craft of Making"
+url = "https://example.com/courses/craft-of-making"
+free_chapter_url = "https://example.com/courses/craft-of-making/start/begin"
+tagline = "Make something real, in 30 short lessons."
+
+[[course]]
+slug = "orchestrating-agents"
+title = "Orchestrating Agents"
+url = "https://example.com/courses/orchestrating-agents"
+free_chapter_url = "https://example.com/courses/orchestrating-agents/intro/summary"
+tagline = "A build-along on running a team of coding agents with vibey."
+
+[[project]]
+slug = "vibey"
+name = "vibey"
+repo_url = "https://github.com/the-vibey-project/vibey"
+chat_url = "https://discord.gg/example"
+docs_url = "https://the-vibey-project.github.io/vibey/main/"
+pitch = "A free, open-source orchestrator for AI coding agents: an append-only ledger, no lost jobs, local-first engines."
+weight = 4
+not_on = ["discord"]

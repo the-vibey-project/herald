@@ -1,0 +1,5 @@
+# Test fixture: source roots as a typical operator would write them.
+[roots]
+books = "~/Library/Books"
+project = "~/git/vibey"
+courses = "~/git/courses"

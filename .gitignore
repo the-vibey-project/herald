@@ -1,0 +1,28 @@
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.import_linter_cache/
+.coverage
+.coverage.*
+htmlcov/
+dist/
+*.egg-info/
+.DS_Store
+# Secrets never live in the repository; they come from the Keychain or Actions secrets.
+.env
+.env.*
+secrets.toml
+# Local machine mapping of source roots (like learn's roots.local.yaml).
+config/roots.local.toml
+# Generated media is hosted on R2, not committed.
+media-cache/
+.claude/settings.local.json
+
+# Operator data: keep your own ledger and queue in a private repository.
+ledger/*
+!ledger/.gitkeep
+queue/*
+!queue/.gitkeep
