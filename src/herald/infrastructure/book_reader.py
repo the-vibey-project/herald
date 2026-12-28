@@ -5,7 +5,7 @@ import zipfile
 from html.parser import HTMLParser
 from pathlib import Path
 
-from vibey_bootstrap.path_safety import confine_to_root
+from vibey.infrastructure.bootstrap.services.path_safety import PathSafety
 
 from herald.application.interfaces.book_source_interface import BookSourceInterface
 from herald.domain.book_text import BookText, Chapter
@@ -62,12 +62,12 @@ class BookReader(BookSourceInterface):
     def read(self, book: Book) -> BookText:
         """Read the manuscript folder if there is one, else ``<slug>.epub``."""
         if book.manuscript:
-            folder = confine_to_root(
+            folder = PathSafety.confine_to_root(
                 self._root / "manuscripts" / book.manuscript, allowed_root=self._root
             )
             if folder.is_dir():
                 return self._markdown(book.slug, folder)
-        epub = confine_to_root(self._root / f"{book.slug}.epub", allowed_root=self._root)
+        epub = PathSafety.confine_to_root(self._root / f"{book.slug}.epub", allowed_root=self._root)
         if not epub.is_file():
             raise FileNotFoundError(f"no manuscript or EPUB for {book.slug}")
         return self._epub(book.slug, epub)

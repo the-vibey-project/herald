@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from vibey_bootstrap.path_safety import confine_to_root
+from vibey.infrastructure.bootstrap.services.path_safety import PathSafety
 
 
 class AudioAssets:
@@ -27,6 +27,10 @@ class AudioAssets:
     def _paths(self, slug: str) -> tuple[Path, Path]:
         folder = self._root / "audiobook" / slug
         return (
-            confine_to_root(folder / f"{slug}-retail-sample.mp3", allowed_root=self._root),
-            confine_to_root(folder / f"{slug}-acx-cover-2400.jpg", allowed_root=self._root),
+            PathSafety.confine_to_root(
+                folder / f"{slug}-retail-sample.mp3", allowed_root=self._root
+            ),
+            PathSafety.confine_to_root(
+                folder / f"{slug}-acx-cover-2400.jpg", allowed_root=self._root
+            ),
         )

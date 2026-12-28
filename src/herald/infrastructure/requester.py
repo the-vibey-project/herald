@@ -1,9 +1,9 @@
-"""The HTTP function every adapter takes, so tests can pass a fake (vibey_bootstrap.http)."""
+"""The HTTP function every adapter takes, so tests can pass a fake (vibey's ``Http``)."""
 
 from collections.abc import Callable
 from typing import Any
 
-from vibey_bootstrap.http import build_session, request_with_retry
+from vibey.infrastructure.bootstrap.controllers.http import Http
 
 Requester = Callable[..., Any]
 
@@ -20,8 +20,8 @@ def publish_request(method: str, url: str, **kwargs: Any) -> Any:
     Retrying is the ledger's job: it records the failure and decides at the next run.
     """
     if "session" not in _STATE:
-        _STATE["session"] = build_session(total_retries=0)
-    return request_with_retry(method, url, session=_STATE["session"], **kwargs)
+        _STATE["session"] = Http.build_session(total_retries=0)
+    return Http.request_with_retry(method, url, session=_STATE["session"], **kwargs)
 
 
 #: What the composition root passes to every publisher and to the local model.

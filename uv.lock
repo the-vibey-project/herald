@@ -904,6 +904,7 @@ source = { editable = "." }
 dependencies = [
     { name = "pillow" },
     { name = "pydantic" },
+    { name = "requests" },
     { name = "vibey-engine" },
 ]
 
@@ -930,8 +931,9 @@ requires-dist = [
     { name = "pydantic", specifier = ">=2.10,<3" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=9,<10" },
     { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=6,<8" },
+    { name = "requests", specifier = ">=2.32,<3" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.9,<1" },
-    { name = "vibey-engine", specifier = ">=0.4,<0.5" },
+    { name = "vibey-engine", specifier = ">=1.1,<1.2" },
 ]
 provides-extras = ["dev"]
 
@@ -2681,6 +2683,15 @@ wheels = [
 ]
 
 [[package]]
+name = "tenacity"
+version = "9.2.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/82/9e/497c1c8ebe5a5b5d1d4a7511aea22c0bb1a97e3170d98abdef0e1b34265a/tenacity-9.2.1.tar.gz", hash = "sha256:a606b5c808d0cded4a359d5b9932d867ff2a6a6b64d37350260fd01bbdf83839", size = 58261, upload-time = "2026-10-07T12:13:01.633Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d6/26/1ff2b0721ac66a3ec5b1402b333110b352ab0a8724052ac279a7b82d40c4/tenacity-9.2.1-py3-none-any.whl", hash = "sha256:9e56f17539296baab7beabb08b92f6ee3d7be92d8be72d763360677c2ad6580e", size = 32310, upload-time = "2026-10-07T12:13:00.102Z" },
+]
+
+[[package]]
 name = "textual"
 version = "8.2.8"
 source = { registry = "https://pypi.org/simple" }
@@ -2839,7 +2850,7 @@ wheels = [
 
 [[package]]
 name = "vibey-engine"
-version = "0.4.0"
+version = "1.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aio-pika" },
@@ -2856,13 +2867,14 @@ dependencies = [
     { name = "sqlalchemy", extra = ["asyncio"] },
     { name = "sqlmodel" },
     { name = "structlog" },
+    { name = "tenacity" },
     { name = "textual" },
     { name = "tomli-w" },
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/59/76/aa878b0fec4b59e2baad310a22b5dfb190a5661a57c40208a81d77b08d39/vibey_engine-0.4.0.tar.gz", hash = "sha256:b0e275dbaf11c8e8deff4c8bafeb10669bd3a23f4e6860a1bda820d3e356b9f8", size = 8544934, upload-time = "2026-11-15T02:17:00.273Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/09/59/30d69f00564e5b516015dcd129fc5fac92ffda73be081c94e56f58c97bb3/vibey_engine-1.1.0.tar.gz", hash = "sha256:b75a5c79bc9ede8ba28c33c7007fef928ba50d74cc3e707108b1fb9af3e3d06f", size = 8325602, upload-time = "2026-12-28T16:29:58.874Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/59/39/f25a989952fd1af3da32b200306b46c27b9b9ac59f5d12a465bde1f45895/vibey_engine-0.4.0-py3-none-any.whl", hash = "sha256:1fa7b0294a94097dd41e27676f2223a0908f9a8be287236e14c77423e535fab7", size = 8763979, upload-time = "2026-11-15T02:16:57.788Z" },
+    { url = "https://files.pythonhosted.org/packages/2f/33/65b1d417a3b83ae6fcd7850b80d881e90a4c215f34bf64105360d080c2d0/vibey_engine-1.1.0-py3-none-any.whl", hash = "sha256:6825db87efcd0c41cc943722f9c6cb7139cb970a58f72ff3ed570eafb6fb34e8", size = 13074877, upload-time = "2026-12-28T16:29:56.122Z" },
 ]
 
 [[package]]
