@@ -21,7 +21,8 @@ classifiers = [
 ]
 # The vibey family is used before any third-party equivalent (vibey ADR-0017).
 dependencies = [
-  "vibey-engine>=0.4,<0.5",
+  "vibey-engine>=1.1,<1.2",
+  "requests>=2.32,<3",  # vibey's HTTP client imports it but no longer installs it
   "pydantic>=2.10,<3",
   "Pillow>=11,<14",  # quote cards; vibey has no image library to dogfood instead
 ]
@@ -97,7 +98,7 @@ name = "Domain is pure"
 type = "forbidden"
 source_modules = ["herald.domain"]
 forbidden_modules = [
-  "herald.application", "herald.infrastructure", "herald.cli", "vibey_bootstrap",
+  "herald.application", "herald.infrastructure", "herald.cli", "vibey",
   "httpx", "requests", "urllib3", "socket", "subprocess", "random", "time", "datetime",
 ]
 allow_indirect_imports = true

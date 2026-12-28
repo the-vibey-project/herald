@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from vibey_bootstrap.path_safety import confine_to_root
+from vibey.infrastructure.bootstrap.services.path_safety import PathSafety
 
 from herald.application.interfaces.media_host_interface import MediaHostInterface
 
@@ -20,11 +20,13 @@ class LocalMediaHost(MediaHostInterface):
 
     def upload(self, key: str, data: bytes, content_type: str) -> str:
         """Write ``data`` to ``<root>/<key>`` (the same key overwrites) and return its path."""
-        path = confine_to_root(self._root / key, allowed_root=self._root)
+        path = PathSafety.confine_to_root(self._root / key, allowed_root=self._root)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
         return str(path)
 
     def remove(self, key: str) -> None:
         """Delete ``<root>/<key>`` if it is there."""
-        confine_to_root(self._root / key, allowed_root=self._root).unlink(missing_ok=True)
+        PathSafety.confine_to_root(self._root / key, allowed_root=self._root).unlink(
+            missing_ok=True
+        )

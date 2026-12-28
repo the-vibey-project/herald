@@ -13,7 +13,7 @@ Everything must pass before a merge: `ruff check .`, `ruff format --check .`, `m
 - Layers point inward (ADR 0002): `domain/` is pure; only `cli/` builds adapters.
 - Every class has an interface beside it; a module-level function needs its reason written at the
   definition.
-- Use `vibey_bootstrap` before any third-party or hand-rolled equivalent.
+- Use `vibey.infrastructure.bootstrap` before any third-party or hand-rolled equivalent.
 - Every hard call gets an ADR in `docs/adr/`. Edit `docs/agents/instructions.toml`, then run
   `python scripts/agent_instructions.py` to regenerate the agent rule files.
 - Never commit secrets, a real catalog, a ledger or a queue. Use the fixtures in

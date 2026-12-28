@@ -112,7 +112,7 @@ def test_publishing_never_retries_a_post_automatically(monkeypatch: Any) -> None
         seen.update(method=method, url=url, **kwargs)
         return "response"
 
-    monkeypatch.setattr(requester_module, "request_with_retry", fake)
+    monkeypatch.setattr(requester_module.Http, "request_with_retry", staticmethod(fake))
     monkeypatch.setattr(requester_module, "_STATE", {})
     assert requester_module.publish_request("POST", "https://x.test", timeout=3.0) == "response"
     session = seen["session"]
