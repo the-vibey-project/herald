@@ -3,7 +3,7 @@
 import re
 from pathlib import Path
 
-from vibey_bootstrap.path_safety import confine_to_root
+from vibey.infrastructure.bootstrap.services.path_safety import PathSafety
 
 from herald.application.interfaces.course_source_interface import CourseSourceInterface
 from herald.domain.book_text import BookText, Chapter
@@ -29,7 +29,9 @@ class CourseReader(CourseSourceInterface):
 
     def read(self, course: Course) -> BookText:
         """Return one chapter per lesson, without front matter, formulas, code or lists."""
-        folder = confine_to_root(self._root / course.slug / "manuscript", allowed_root=self._root)
+        folder = PathSafety.confine_to_root(
+            self._root / course.slug / "manuscript", allowed_root=self._root
+        )
         chapters: list[Chapter] = []
         for path in sorted(folder.glob("*.md"), key=lambda p: _natural(p.name)):
             prose = markdown_prose(_FRONT_MATTER.sub("", path.read_text(encoding="utf-8")))

@@ -17,7 +17,7 @@ text = "`x.py` has `interfaces/x_interface.py`. A module-level function needs it
 
 [[rule]]
 name = "Dogfood the vibey family"
-text = "Use `vibey_bootstrap` (audit chain, retry, rate limit, HTTP, email, path safety) before any third-party or hand-rolled equivalent."
+text = "Use `vibey.infrastructure.bootstrap` (audit chain, retry, rate limit, HTTP, email, path safety) before any third-party or hand-rolled equivalent."
 
 [[rule]]
 name = "100% branch coverage per layer"

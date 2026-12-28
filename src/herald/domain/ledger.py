@@ -1,7 +1,7 @@
 """The append-only ledger of every attempt and result, as a hash chain (ADR 0004).
 
-The chain lives here, not in ``vibey_bootstrap.audit``, for the reason vibey's own ledger
-gives: ``domain/`` may not import ``vibey_bootstrap`` (a capability gap, per ADR 0002), and
+The chain lives here, not in vibey's ``AuditChain``, for the reason vibey's own ledger
+gives: ``domain/`` may not import ``vibey`` (a capability gap, per ADR 0002), and
 this chain must be recomputable from rows that already exist.
 """
 

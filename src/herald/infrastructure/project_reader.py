@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from vibey_bootstrap.path_safety import confine_to_root
+from vibey.infrastructure.bootstrap.services.path_safety import PathSafety
 
 from herald.application.interfaces.project_source_interface import ProjectSourceInterface
 from herald.domain.book_text import BookText, Chapter
@@ -26,7 +26,7 @@ class ProjectReader(ProjectSourceInterface):
         """Return the README and contributor guide with markup, code and tables removed."""
         chapters: list[Chapter] = []
         for name in DOCUMENTS:
-            path = confine_to_root(self._root / name, allowed_root=self._root)
+            path = PathSafety.confine_to_root(self._root / name, allowed_root=self._root)
             if path.is_file():
                 body = markdown_prose(path.read_text(encoding="utf-8"))
                 if body:
