@@ -65,13 +65,14 @@ signed in.
 2. Describe what you market in `config/herald.toml`. The book and course there are placeholders. The
    project is vibey, so replace that too unless you want to market it.
 3. Point `config/sources.toml` at your files:
-   - Books: `manuscripts/<folder>/*.md` or `<slug>.epub`, inside the `books` folder.
-   - Courses: `<slug>/manuscript/*.md`, inside the `courses` folder.
-   - A project: the folder with its `README.md` and `CONTRIBUTING.md`.
+   - `books`: a folder that holds `manuscripts/<folder>/*.md` or `<slug>.epub`.
+   - `courses`: a folder that holds `<slug>/manuscript/*.md`.
+   - `project`: the folder with its `README.md` and `CONTRIBUTING.md`.
 4. Add the secrets for one channel. The [accounts guide](docs/runbooks/accounts.md) says where to get
    each one.
 5. In `config/channels.toml`, set that channel's `mode` to `"auto"`.
-6. See what is ready and what is missing, then post to that one channel:
+6. See what is ready and what is missing, then post to that one channel. **The post is public at
+   once.** There is no preview:
 
    ```bash
    uv run herald doctor
@@ -86,7 +87,8 @@ The accounts guide also lists [the other commands](docs/runbooks/accounts.md#run
   `HERALD_<NAME>` environment variables. Never put one in a file here.
 - **Your name** is the secret `OPERATOR_NAME`. It signs your newsletter and Instagram cards.
 - **Your data** is in `ledger/`, `queue/`, `digests/` and `media-cache/`. Keep it in a private
-  repository, never in this public one. Git ignores all of these here except `digests/`.
+  repository, never in this public one. Git ignores all of these here
+  except `digests/`, so take care not to commit that one.
 
 ## Limits
 
