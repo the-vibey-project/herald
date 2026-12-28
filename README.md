@@ -1,40 +1,107 @@
 # herald
 
-A free, relentless, rule-abiding marketing bot for an author's books, courses and open-source
-project. One command on your laptop, `uv run herald post`, drafts a checked post for every channel
-with the [Claude Code](https://claude.com/claude-code) CLI and publishes it, with no approval step
-and nothing running by itself (ADR 0016, ADR 0017). It posts only where a platform allows bots,
-turns everything else into a to-do list, and adds no bill beyond your Claude subscription
-(ADR 0001).
+You wrote the book, built the course or released the project. Now it needs a steady stream of
+posts on many sites, and each post takes time you do not have.
+
+**herald is a free marketing bot for your books, courses and open-source projects.** You run one
+command on your Mac. It drafts a post for each channel you switched on, checks it against your own
+text, and publishes it.
+
+It is for authors, teachers and project maintainers who are at home in a terminal. You need a
+Claude subscription, because herald writes with the [Claude Code](https://claude.com/claude-code)
+command-line tool.
+
+```bash
+uv run herald post
+```
+
+> [!IMPORTANT]
+> `herald post` publishes straight away. There is no approval step
+> ([ADR 0017](docs/adr/0017-posting-is-a-manual-local-run.md)). Nothing goes out until you switch a
+> channel on, and nothing runs by itself.
 
 ## What it does
 
-- Rotates through your books, courses and projects so no one title takes over (ADR 0018).
-- Writes each post from the real source text: quotations must appear verbatim in it, are capped at
-  a tenth of a work, and a post that is not grounded is dropped (ADR 0003, ADR 0005).
-- Publishes to Bluesky, Mastodon, LinkedIn, a Facebook Page, Instagram, Threads, Discord, Dev.to
-  and a Brevo newsletter; drafts X, TikTok and Hashnode; lists Reddit, Hacker News, Product Hunt,
-  Goodreads and Amazon as to-dos for you (ADR 0006).
-- Learns which angles and channels earn engagement (ADR 0010).
+- **Shares the attention.** It rotates through your books, courses and projects, so no one title
+  takes over ([ADR 0018](docs/adr/0018-every-course-is-a-subject-and-ties-rotate.md)).
+- **Writes from your real text.** Every quotation must appear word for word in the source. A draft
+  the source does not support is dropped
+  ([ADR 0005](docs/adr/0005-grounded-generation.md)).
+- **Protects your work.** It never quotes more than a tenth of a book or course
+  ([ADR 0003](docs/adr/0003-kdp-select-excerpt-budget.md)).
+- **Learns which titles work.** `herald metrics` reads likes, reposts and replies from Bluesky,
+  Mastodon and Threads. Books and courses that do well then come up more often
+  ([ADR 0010](docs/adr/0010-metrics-and-the-bandit.md)). `herald insights` also shows results by
+  angle and channel, but those do not change what it posts.
+- **Adds no bill.** A channel that charges per post can only produce drafts
+  ([ADR 0001](docs/adr/0001-free-only-cost-guard.md)). Writing uses the Claude subscription you
+  already pay for, never an API key
+  ([ADR 0016](docs/adr/0016-the-model-is-the-claude-code-cli.md)).
+
+## Where it posts
+
+herald posts only where a platform allows bots
+([ADR 0006](docs/adr/0006-channel-modes.md)).
+
+- **It publishes** to Bluesky, Mastodon, LinkedIn, a Facebook Page, Instagram, Threads, Discord,
+  dev.to and a Brevo newsletter.
+- **It writes drafts** for X, TikTok and Hashnode, and you post them yourself.
+- **It lists to-dos** for Reddit, Hacker News, Product Hunt, Goodreads and Amazon. `herald digest`
+  shows the drafts and the list.
 
 ## Quick start
 
-```bash
-uv sync --extra dev
-# 1. Describe what you market: config/herald.toml (the book and course are placeholders)
-# 2. Point config/sources.toml at your manuscripts, project and course lessons
-# 3. Add each channel's secrets (docs/runbooks/accounts.md), then set its mode to "auto"
-uv run herald doctor
-uv run herald post --channels bluesky   # one channel at a time while you are testing
-```
+You need a Mac, Python 3.12 or later, [`uv`](https://docs.astral.sh/uv/), and the `claude` command
+signed in.
 
-Needs Python 3.12+, [`uv`](https://docs.astral.sh/uv/) and the `claude` CLI signed in. Secrets live
-in the macOS Keychain (service `herald`) or `HERALD_<NAME>` environment variables; set
-`OPERATOR_NAME` to the name that signs your newsletter and Instagram cards. Keep your own
-`ledger/`, `queue/` and `media-cache/` in a private repository, never this one.
+1. Get herald:
 
-## Develop
+   ```bash
+   git clone https://github.com/the-vibey-project/herald.git
+   cd herald
+   uv sync
+   ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). The decisions are in `docs/adr/`.
+2. Describe what you market in `config/herald.toml`. The book and course there are placeholders. The
+   project is vibey, so replace that too unless you want to market it.
+3. Point `config/sources.toml` at your files:
+   - Books: `manuscripts/<folder>/*.md` or `<slug>.epub`, inside the `books` folder.
+   - Courses: `<slug>/manuscript/*.md`, inside the `courses` folder.
+   - A project: the folder with its `README.md` and `CONTRIBUTING.md`.
+4. Add the secrets for one channel. The [accounts guide](docs/runbooks/accounts.md) says where to get
+   each one.
+5. In `config/channels.toml`, set that channel's `mode` to `"auto"`.
+6. See what is ready and what is missing, then post to that one channel:
 
-Part of the [vibey project](https://github.com/the-vibey-project). MIT licensed.
+   ```bash
+   uv run herald doctor
+   uv run herald post --channels bluesky
+   ```
+
+The accounts guide also lists [the other commands](docs/runbooks/accounts.md#running-herald-adr-0017).
+
+## Keep your secrets and your data private
+
+- **Secrets** live in the macOS Keychain, under the service name `herald`. You can also set them as
+  `HERALD_<NAME>` environment variables. Never put one in a file here.
+- **Your name** is the secret `OPERATOR_NAME`. It signs your newsletter and Instagram cards.
+- **Your data** is in `ledger/`, `queue/`, `digests/` and `media-cache/`. Keep it in a private
+  repository, never in this public one. Git ignores all of these here except `digests/`.
+
+## Limits
+
+- **It is early software:** version 0.1.0a1, an alpha.
+- **It is made for a Mac,** because it looks up secrets with a macOS tool.
+- **It runs one at a time.** Do not start two runs at once, because they write to the same record.
+- **Projects get short posts only.** Articles and newsletters cover books and courses.
+- **TikTok drafts need `ffmpeg`** and an audiobook sample to make a video from.
+- **Instagram needs Cloudflare R2,** a file store, because Meta fetches each picture from a public
+  address.
+
+## Work on herald
+
+[CONTRIBUTING.md](CONTRIBUTING.md) has the setup and the checks. The reasons behind each choice are
+in the [decision records](docs/adr/).
+
+herald is part of the [vibey project](https://github.com/the-vibey-project). It is under the
+[MIT license](LICENSE).
