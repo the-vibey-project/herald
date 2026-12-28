@@ -19,5 +19,7 @@ jobs:
       - run: uv run mypy --strict src/herald
       - run: uv run lint-imports
       - run: uv run bandit -q -r src
-      - run: uv run pip-audit
+      # CVE-2026-137940 (Pillow) has no fixed release yet. It crashes a program that divides
+      # with ImageMath, which nothing here uses. Remove the exception once Pillow ships a fix.
+      - run: uv run pip-audit --ignore-vuln CVE-2026-137940
       - run: uv run pytest -q --cov=herald --cov-branch --cov-fail-under=100
